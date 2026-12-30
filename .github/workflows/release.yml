@@ -147,7 +147,7 @@ jobs:
           if ($zip.Count -ne 1) { throw 'Exactly one Windows ZIP required' }
           python packaging/sign_release.py stage $zip[0].FullName artifacts/signing-payload --checksum ([IO.Path]::ChangeExtension($zip[0].FullName, '.sha256'))
           if ($LASTEXITCODE -ne 0) { throw 'Signing input verification failed' }
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3
         with:
           client-id: ${{ env.AZURE_CLIENT_ID }}
           tenant-id: ${{ env.AZURE_TENANT_ID }}
